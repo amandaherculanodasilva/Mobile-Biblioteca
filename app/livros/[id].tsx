@@ -13,7 +13,7 @@ export default function DetalhesLivro() {
     const { id } = useLocalSearchParams<{
         id: string;
     }>();
-    const [livro, setLivro] = useState<Livro | undefined>();
+    const [livro, setLivro] = useState<Livro>();
     const [mensagem, setMensagem] = useState("Carregando livro...");
 
     useEffect(() => {
@@ -42,7 +42,7 @@ export default function DetalhesLivro() {
             paginas: livro.paginas,
             avaliacao: livro.avaliacao,
             status: novoStatus,
-            imagem: typeof livro.imagem === "object" && livro.imagem !== null && "uri" in livro.imagem ? livro.imagem.uri || "" : ""
+            imagem: livro.imagem
         };
         try {
             await atualizarLivro(livro.id, dados);

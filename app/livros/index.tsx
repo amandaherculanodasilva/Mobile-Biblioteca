@@ -35,8 +35,16 @@ export default function Pesquisa() {
     const lista = livros
         .filter((livro) => `${livro.titulo} ${livro.autor} ${livro.categoria}`.toLowerCase().includes(pesquisa.toLowerCase()))
         .filter((livro) => !categoria || livro.categoria === categoria)
-        .filter((livro) => !status || livro.status === status)
-        .sort((a, b) => a.titulo.toLowerCase() < b.titulo.toLowerCase() ? -1 : a.titulo.toLowerCase() > b.titulo.toLowerCase() ? 1 : 0);
+        .filter((livro) => !status || livro.status === status);
+    for (let i = 0; i < lista.length; i++) {
+        for (let j = i + 1; j < lista.length; j++) {
+            if (lista[i].titulo.toLowerCase() > lista[j].titulo.toLowerCase()) {
+                const livro = lista[i];
+                lista[i] = lista[j];
+                lista[j] = livro;
+            }
+        }
+    }
     let letraAtual = "";
     return (<View style={styles.tela}>
         <FuncaoVoltar
@@ -63,7 +71,7 @@ export default function Pesquisa() {
             {categoria ? <Text style={styles.filtro}>Categoria: {categoria}</Text> : null}
             {status ? <Text style={styles.filtro}>Livros {status.toLowerCase()}</Text> : null}
             {lista.map((livro) => {
-                const inicial = livro.titulo[0]?.toUpperCase() || "";
+                const inicial = livro.titulo ? livro.titulo[0].toUpperCase() : "";
                 const mostrarLetra = inicial !== letraAtual;
                 letraAtual = inicial;
                 return <View key={livro.id}>

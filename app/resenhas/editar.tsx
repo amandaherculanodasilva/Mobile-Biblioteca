@@ -11,7 +11,7 @@ export default function EditarResenha() {
         id?: string;
     }>();
     const id = params.id;
-    const [resenha, setResenha] = useState<Resenha | null>(null);
+    const [resenha, setResenha] = useState<Resenha>();
     const [titulo, setTitulo] = useState("");
     const [descricao, setDescricao] = useState("");
     const [aviso, setAviso] = useState("");
@@ -21,7 +21,7 @@ export default function EditarResenha() {
 
     useEffect(() => {
         async function carregar() {
-            setResenha(null);
+            setResenha(undefined);
             setErroCarregamento("");
             try {
                 if (!id) {

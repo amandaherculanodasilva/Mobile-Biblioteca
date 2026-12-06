@@ -1,5 +1,5 @@
 import { estilosComponentsLivrocard as styles } from "../estilos";
-import { ImageSourcePropType, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import StatusLivro from "./StatusLivro";
 import CapaLivro from "./CapaLivro";
@@ -7,7 +7,7 @@ type Props = {
     id: string;
     titulo: string;
     autor: string;
-    imagem: ImageSourcePropType;
+    imagem: string;
     status: string;
 };
 

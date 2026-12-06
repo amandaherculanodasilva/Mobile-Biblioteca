@@ -9,7 +9,7 @@ export type DadosLivro = {
     categoria: string;
     paginas: number;
     avaliacao: number;
-    status: "Disponível" | "Emprestado";
+    status: string;
     imagem: string;
 };
 type LivroApi = {
@@ -20,7 +20,7 @@ type LivroApi = {
     categoria: string;
     paginas: number;
     avaliacao: number;
-    status: "Disponível" | "Emprestado";
+    status: string;
     imagem: string;
 };
 function apiParaLivro(livro: LivroApi): Livro {
@@ -33,11 +33,11 @@ function apiParaLivro(livro: LivroApi): Livro {
         paginas: livro.paginas,
         avaliacao: livro.avaliacao,
         status: livro.status,
-        imagem: { uri: livro.imagem }
+        imagem: livro.imagem || ""
     };
 }
 
-export async function listarLivros(): Promise<Livro[]> {
+export async function listarLivros() {
     const resposta = await fetch(API_URL);
     if (!resposta.ok)
         throw new Error("Não foi possível consultar a API.");
@@ -45,7 +45,7 @@ export async function listarLivros(): Promise<Livro[]> {
     return livros.map(apiParaLivro);
 }
 
-export async function buscarLivroPorId(id: string): Promise<Livro | undefined> {
+export async function buscarLivroPorId(id: string) {
     const resposta = await fetch(`${API_URL}/${id}`);
     if (resposta.status === 404)
         return undefined;
@@ -55,7 +55,7 @@ export async function buscarLivroPorId(id: string): Promise<Livro | undefined> {
     return apiParaLivro(livro);
 }
 
-export async function cadastrarLivro(livro: DadosLivro): Promise<void> {
+export async function cadastrarLivro(livro: DadosLivro) {
     const resposta = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -66,7 +66,7 @@ export async function cadastrarLivro(livro: DadosLivro): Promise<void> {
     }
 }
 
-export async function atualizarLivro(id: string, livro: DadosLivro): Promise<void> {
+export async function atualizarLivro(id: string, livro: DadosLivro) {
     const resposta = await fetch(`${API_URL}/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -77,7 +77,7 @@ export async function atualizarLivro(id: string, livro: DadosLivro): Promise<voi
     }
 }
 
-export async function removerLivroPorId(id: string): Promise<void> {
+export async function removerLivroPorId(id: string) {
     const resposta = await fetch(`${API_URL}/${id}`, {
         method: "DELETE",
     });

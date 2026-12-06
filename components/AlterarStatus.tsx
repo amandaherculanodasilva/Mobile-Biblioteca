@@ -1,7 +1,7 @@
 import { estilosComponentsAlterarstatus as styles } from "../estilos";
 import { Pressable, Text, View } from "react-native";
 type Props = {
-    status: "Disponível" | "Emprestado";
+    status: string;
     onAlterar: () => void;
 };
 

@@ -1,10 +1,9 @@
 import { estilosComponentsCapalivro as styles } from "../estilos";
-import { Image, ImageSourcePropType, Pressable } from "react-native";
-import { useEffect, useState } from "react";
+import { Image, Pressable } from "react-native";
 import { capaLivro } from "../data/livros";
 import { router } from "expo-router";
 type Props = {
-    imagem: ImageSourcePropType;
+    imagem: string;
     id?: string;
     estilo?: {
         width?: number;
@@ -16,16 +15,10 @@ type Props = {
 };
 
 export default function CapaLivro({ imagem, id, estilo }: Props) {
-    const [erro, setErro] = useState(false);
-
-    useEffect(() => {
-        setErro(false);
-    }, [imagem]);
     const capa = (<Image
-        source={erro ? require("../assets/images/sem-imagem.png") : capaLivro(imagem)}
+        source={capaLivro(imagem)}
         style={[styles.imagem, estilo]}
         resizeMode="cover"
-        onError={() => setErro(true)}
     />);
     if (id === undefined) {
         return capa;

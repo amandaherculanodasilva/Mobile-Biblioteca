@@ -736,11 +736,6 @@ export const estilosAppResenhasEditar = StyleSheet.create({
     },
 });
 
-export const estilosAppTeste = StyleSheet.create({
-    tela: { flex: 1 },
-    conteudo: { padding: 16 }
-});
-
 export const estilosAppUsuario = StyleSheet.create({
     tela: {
         flex: 1,

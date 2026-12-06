@@ -42,10 +42,6 @@ export default function Layout() {
                 name="administracao"
                 options={{ headerShown: false }}
             />
-            <Stack.Screen
-                name="teste"
-                options={{ headerShown: false }}
-            />
         </Stack>
     </>);
 }

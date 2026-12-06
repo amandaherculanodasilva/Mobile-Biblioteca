@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 type Item = {
     nome: string;
-    rota: "/chat" | "/livros" | "/" | "/categorias" | "/usuario" | "/administracao";
+    rota: string;
     simbolo: string;
 };
 const itens: Item[] = [

@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 type Props = {
     titulo: string;
-    voltarPara?: "/" | "/administracao" | "/livros";
+    voltarPara?: string;
 };
 
 export default function FuncaoVoltar({ titulo, voltarPara }: Props) {

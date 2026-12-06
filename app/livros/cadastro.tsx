@@ -20,7 +20,7 @@ export default function CadastroLivro() {
     const [imagemOriginal, setImagemOriginal] = useState("");
     const [paginas, setPaginas] = useState("");
     const [avaliacao, setAvaliacao] = useState("5");
-    const [status, setStatus] = useState<"Disponível" | "Emprestado">("Disponível");
+    const [status, setStatus] = useState<string>("Disponível");
     const [carregando, setCarregando] = useState(false);
     const [aviso, setAviso] = useState("");
     const [salvo, setSalvo] = useState(false);
@@ -50,11 +50,8 @@ export default function CadastroLivro() {
                 setPaginas(String(livro.paginas));
                 setAvaliacao(String(livro.avaliacao));
                 setStatus(livro.status);
-                if (typeof livro.imagem === "object" && livro.imagem !== null && "uri" in livro.imagem) {
-                    const imagemAtual = livro.imagem.uri || "";
-                    setImagem(imagemAtual);
-                    setImagemOriginal(imagemAtual);
-                }
+                setImagem(livro.imagem);
+                setImagemOriginal(livro.imagem);
                 setLivroCarregado(true);
             }
             catch (erro) {

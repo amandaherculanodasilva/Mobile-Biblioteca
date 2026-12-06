@@ -14,7 +14,7 @@ export type Resenha = {
 };
 const URL = "https://api-biblioteca-u57c.onrender.com/resenhas";
 
-export async function listarResenhas(): Promise<Resenha[]> {
+export async function listarResenhas() {
     const resposta = await fetch(URL);
     if (!resposta.ok)
         throw new Error("Erro ao consultar resenhas");
@@ -47,7 +47,7 @@ export async function excluirResenha(id: string) {
         throw new Error("Erro ao excluir");
 }
 
-export async function buscarResenhaPorId(id: string): Promise<Resenha | undefined> {
+export async function buscarResenhaPorId(id: string) {
     const resposta = await fetch(`${URL}/${id}`);
     if (resposta.status === 404)
         return undefined;
