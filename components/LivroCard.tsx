@@ -23,11 +23,9 @@ export default function LivroCard(props: Props) {
         <View style={styles.informacoes}>
             <Text
                 style={styles.titulo}
-                numberOfLines={2}
             >{props.titulo}</Text>
             <Text
                 style={styles.autor}
-                numberOfLines={1}
             >{props.autor}</Text>
             <StatusLivro status={props.status} />
 

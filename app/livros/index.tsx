@@ -1,4 +1,4 @@
-import { estilosAppLivrosIndex as styles, estilosAppLivrosIndexVisual as visual } from "../../estilos";
+import { estilosAppLivrosIndex as styles } from "../../estilos";
 import { useEffect, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
@@ -33,18 +33,17 @@ export default function Pesquisa() {
         carregar();
     }, []);
     const lista = livros
-        .filter((livro) => `${livro.titulo} ${livro.autor} ${livro.categoria}`.toLowerCase().includes(pesquisa.toLowerCase()))
+        .filter((livro) => `${livro.titulo} ${livro.autor} ${livro.categoria}`.includes(pesquisa))
         .filter((livro) => !categoria || livro.categoria === categoria)
         .filter((livro) => !status || livro.status === status);
-    for (let i = 0; i < lista.length; i++) {
-        for (let j = i + 1; j < lista.length; j++) {
-            if (lista[i].titulo.toLowerCase() > lista[j].titulo.toLowerCase()) {
-                const livro = lista[i];
-                lista[i] = lista[j];
-                lista[j] = livro;
-            }
-        }
-    }
+    const ordenados: Livro[] = [];
+    lista.map((livro, indice) => {
+        const anteriores = lista.filter((item, posicao) => {
+            return item.titulo < livro.titulo ||
+                (item.titulo === livro.titulo && posicao < indice);
+        });
+        ordenados[anteriores.length] = livro;
+    });
     let letraAtual = "";
     return (<View style={styles.tela}>
         <FuncaoVoltar
@@ -53,14 +52,12 @@ export default function Pesquisa() {
         />
         <ScrollView
             contentContainerStyle={styles.conteudo}
-            showsVerticalScrollIndicator={false}
         >
             <View style={styles.busca}>
                 <Text style={styles.lupa}>⌕</Text>
                 <TextInput
                     style={styles.campo}
                     placeholder="Buscar livros, autores ou categorias..."
-                    placeholderTextColor={visual.placeholderTextColor1}
                     value={pesquisa}
                     onChangeText={setPesquisa}
                 />
@@ -69,9 +66,9 @@ export default function Pesquisa() {
                 </Pressable>}
             </View>
             {categoria ? <Text style={styles.filtro}>Categoria: {categoria}</Text> : null}
-            {status ? <Text style={styles.filtro}>Livros {status.toLowerCase()}</Text> : null}
-            {lista.map((livro) => {
-                const inicial = livro.titulo ? livro.titulo[0].toUpperCase() : "";
+            {status ? <Text style={styles.filtro}>Livros {status}</Text> : null}
+            {ordenados.map((livro) => {
+                const inicial = livro.titulo ? livro.titulo[0] : "";
                 const mostrarLetra = inicial !== letraAtual;
                 letraAtual = inicial;
                 return <View key={livro.id}>

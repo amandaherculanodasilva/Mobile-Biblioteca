@@ -1,4 +1,4 @@
-import { estilosAppChat as styles, estilosAppChatVisual as visual } from "../estilos";
+import { estilosAppChat as styles } from "../estilos";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View, } from "react-native";
 import NavegacaoInferior from "../components/NavegacaoInferior";
@@ -83,7 +83,6 @@ export default function Chat() {
             <TextInput
                 style={styles.campo}
                 placeholder="Título do livro"
-                placeholderTextColor={visual.placeholderTextColor1}
                 value={livro}
                 onChangeText={setLivro}
             />
@@ -91,7 +90,6 @@ export default function Chat() {
             <TextInput
                 style={[styles.campo, styles.campoResenha]}
                 placeholder="Escreva sua resenha"
-                placeholderTextColor={visual.placeholderTextColor2}
                 value={texto}
                 onChangeText={setTexto}
                 multiline
@@ -116,7 +114,6 @@ export default function Chat() {
                 <Text style={styles.hashtag}>{publicacao.hashtag}</Text>
 
                 <Pressable
-                    accessibilityRole="button"
                     onPress={() => curtirPublicacao(publicacao)}
                     disabled={ocupado}
                     style={styles.botaoCurtir}

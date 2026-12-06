@@ -25,13 +25,10 @@ export default function Categorias() {
         }
         carregar();
     }, []);
-    const categorias: Livro[] = [];
-    for (const livro of livros) {
-        const existente = categorias.find((item) => item.categoria === livro.categoria);
-        if (!existente) {
-            categorias.push(livro);
-        }
-    }
+    const categorias = livros.filter((livro) => {
+        const primeiro = livros.find((item) => item.categoria === livro.categoria);
+        return primeiro === livro;
+    });
     return (<View style={styles.tela}>
         <FuncaoVoltar
             titulo="Categorias"

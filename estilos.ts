@@ -1,11 +1,8 @@
 import { StyleSheet } from "react-native";
 
 export const estilosAppLayout = {
-    headerStyle: { backgroundColor: "#EAF7F8" },
-    headerTintColor: "#17324D",
-    headerTitleStyle: { fontWeight: "bold" },
-    contentStyle: { backgroundColor: "#F5F8FA" },
-} as const;
+    headerShown: false
+};
 
 export const estilosAppAdministracao = StyleSheet.create({
     fundoAlerta: {
@@ -19,8 +16,7 @@ export const estilosAppAdministracao = StyleSheet.create({
         alignItems: "center",
     },
     alerta: {
-        width: "85%",
-        maxWidth: 400,
+        width: 320,
         backgroundColor: "#FFFFFF",
         padding: 20,
         borderRadius: 10,
@@ -178,8 +174,7 @@ export const estilosAppChat = StyleSheet.create({
         alignItems: "center",
     },
     alerta: {
-        width: "85%",
-        maxWidth: 400,
+        width: 320,
         backgroundColor: "#FFFFFF",
         padding: 20,
         borderRadius: 10,
@@ -195,8 +190,8 @@ export const estilosAppChat = StyleSheet.create({
         paddingHorizontal: 16,
         paddingVertical: 18,
         backgroundColor: "#72D9EA",
-        borderBottomWidth: 1,
-        borderBottomColor: "#D1EFF6",
+        borderWidth: 1,
+        borderColor: "#D1EFF6",
     },
     botaoVoltar: {
         width: 76,
@@ -206,6 +201,7 @@ export const estilosAppChat = StyleSheet.create({
         fontSize: 15,
     },
     tituloCabecalho: {
+        backgroundColor: "rgba(0, 62, 87, 0.65)",
         color: "#003E57",
         fontSize: 19,
         fontWeight: "bold",
@@ -231,8 +227,8 @@ export const estilosAppChat = StyleSheet.create({
         backgroundColor: "#FFFFFF",
     },
     campoResenha: {
-        minHeight: 90,
-        textAlignVertical: "top",
+        height: 90,
+
     },
     botaoPublicar: {
         backgroundColor: "#009BBE",
@@ -268,7 +264,6 @@ export const estilosAppChat = StyleSheet.create({
         marginTop: 8,
     },
     botaoCurtir: {
-        alignSelf: "flex-start",
         marginTop: 10,
     },
     textoCurtir: {
@@ -276,11 +271,6 @@ export const estilosAppChat = StyleSheet.create({
         fontWeight: "bold",
     },
 });
-
-export const estilosAppChatVisual = {
-    placeholderTextColor1: "#648391",
-    placeholderTextColor2: "#648391"
-};
 
 export const estilosAppIndex = StyleSheet.create({
     tela: {
@@ -325,12 +315,7 @@ export const estilosAppIndex = StyleSheet.create({
         color: "#FFFFFF",
         fontSize: 20,
         fontWeight: "bold",
-        textShadowColor: "rgba(0, 0, 0, 0.8)",
-        textShadowOffset: {
-            width: 0,
-            height: 1
-        },
-        textShadowRadius: 4,
+
     },
     secao: {
         color: "#FFFFFF",
@@ -339,12 +324,7 @@ export const estilosAppIndex = StyleSheet.create({
         marginHorizontal: 16,
         marginTop: 18,
         marginBottom: 10,
-        textShadowColor: "rgba(0, 0, 0, 0.9)",
-        textShadowOffset: {
-            width: 0,
-            height: 1
-        },
-        textShadowRadius: 4,
+
     },
     listaDestaques: {
         paddingHorizontal: 16,
@@ -532,8 +512,7 @@ export const estilosAppLivrosCadastro = StyleSheet.create({
         alignItems: "center",
     },
     alerta: {
-        width: "85%",
-        maxWidth: 400,
+        width: 320,
         backgroundColor: "#FFFFFF",
         padding: 20,
         borderRadius: 10
@@ -565,7 +544,7 @@ export const estilosAppLivrosCadastro = StyleSheet.create({
         marginBottom: 6
     },
     campo: {
-        minHeight: 44,
+        height: 44,
         borderWidth: 1,
         borderColor: "#D1EFF6",
         borderRadius: 8,
@@ -574,8 +553,7 @@ export const estilosAppLivrosCadastro = StyleSheet.create({
         backgroundColor: "#FFFFFF"
     },
     descricao: {
-        minHeight: 80,
-        textAlignVertical: "top",
+        height: 80,
         paddingTop: 10
     },
     seletor: {
@@ -657,7 +635,6 @@ export const estilosAppLivrosIndex = StyleSheet.create({
     },
 });
 
-export const estilosAppLivrosIndexVisual = { placeholderTextColor1: "#3485A0" };
 
 export const estilosAppResenhasEditar = StyleSheet.create({
     fundoAlerta: {
@@ -671,8 +648,7 @@ export const estilosAppResenhasEditar = StyleSheet.create({
         alignItems: "center",
     },
     alerta: {
-        width: "85%",
-        maxWidth: 400,
+        width: 320,
         backgroundColor: "#FFFFFF",
         padding: 20,
         borderRadius: 10
@@ -704,7 +680,7 @@ export const estilosAppResenhasEditar = StyleSheet.create({
         marginBottom: 6
     },
     campo: {
-        minHeight: 44,
+        height: 44,
         borderWidth: 1,
         borderColor: "#D1EFF6",
         borderRadius: 8,
@@ -713,8 +689,7 @@ export const estilosAppResenhasEditar = StyleSheet.create({
         backgroundColor: "#FFFFFF"
     },
     descricao: {
-        minHeight: 80,
-        textAlignVertical: "top",
+        height: 80,
         paddingTop: 10
     },
     seletor: {
@@ -912,7 +887,6 @@ export const estilosComponentsFuncaovoltar = StyleSheet.create({
         fontSize: 20,
         fontWeight: "bold",
         textAlign: "center",
-        alignSelf: "center",
         paddingHorizontal: 90,
     },
 });
@@ -923,9 +897,9 @@ export const estilosComponentsLivrocard = StyleSheet.create({
         alignItems: "center",
         backgroundColor: "#F9FDFE",
         padding: 8,
-        borderBottomWidth: 1,
+        borderWidth: 1,
         borderColor: "#DCEFF4",
-        minHeight: 91,
+        
     },
     capa: {
         width: 51,
@@ -961,8 +935,8 @@ export const estilosComponentsNavegacaoinferior = StyleSheet.create({
         justifyContent: "space-around",
         alignItems: "center",
         backgroundColor: "#FFFFFF",
-        borderTopWidth: 1,
-        borderTopColor: "#D1EFF6",
+        borderWidth: 1,
+        borderColor: "#D1EFF6",
         paddingVertical: 9,
         paddingHorizontal: 2
     },
@@ -986,8 +960,10 @@ export const estilosComponentsNavegacaoinferior = StyleSheet.create({
 });
 
 export const estilosComponentsStatuslivro = StyleSheet.create({
+    area: {
+        alignItems: "flex-start"
+    },
     status: {
-        alignSelf: "flex-start",
         paddingHorizontal: 9,
         paddingVertical: 4,
         borderRadius: 14,

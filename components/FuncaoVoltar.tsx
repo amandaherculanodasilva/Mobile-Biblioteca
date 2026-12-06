@@ -18,8 +18,7 @@ export default function FuncaoVoltar({ titulo, voltarPara }: Props) {
             }
         }}
             style={styles.areaVoltar}
-            accessibilityRole="button"
-            accessibilityLabel="Voltar para a tela anterior"
+
         >
             <Text style={styles.voltar}>‹ Voltar</Text>
 

@@ -89,7 +89,7 @@ export default function CadastroLivro() {
             return;
         }
         const quantidadePaginas = Number(paginas.trim());
-        if (!(quantidadePaginas > 0) || quantidadePaginas % 1 !== 0) {
+        if (!(quantidadePaginas > 0) || String(quantidadePaginas).includes(".") || String(quantidadePaginas).includes("e-") || String(quantidadePaginas) === "Infinity") {
             setAviso("Páginas inválidas: informe um número inteiro maior que zero.");
             return;
         }

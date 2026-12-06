@@ -1,10 +1,8 @@
 import { estilosAppLayout as styles } from "../estilos";
 import { Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 
 export default function Layout() {
-    return (<>
-        <StatusBar style="dark" />
+    return (
         <Stack screenOptions={styles}>
             <Stack.Screen
                 name="index"
@@ -43,5 +41,5 @@ export default function Layout() {
                 options={{ headerShown: false }}
             />
         </Stack>
-    </>);
+    );
 }

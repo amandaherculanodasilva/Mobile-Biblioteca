@@ -93,7 +93,7 @@ export default function DetalhesLivro() {
                 </View>
                 <View style={styles.linhaSeparadora} />
                 <Text style={styles.rotulo}>Avaliação</Text>
-                <Text style={styles.estrelas}>{"★".repeat(livro.avaliacao)}{"☆".repeat(5 - livro.avaliacao)}</Text>
+                <Text style={styles.estrelas}>{[1, 2, 3, 4, 5].map((nota) => nota <= livro.avaliacao ? "★" : "☆")}</Text>
             </View>
             <View style={styles.cartao}>
                 <Text style={styles.tituloSecao}>Situação do livro</Text>

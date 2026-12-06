@@ -36,13 +36,11 @@ export default function Inicio() {
             <ScrollView
                 style={styles.rolagem}
                 contentContainerStyle={styles.conteudo}
-                showsVerticalScrollIndicator={false}
             >
                 <View style={styles.cabecalho}>
                     <Pressable
                         onPress={() => router.push("/usuario")}
                         style={styles.botaoIcone}
-                        accessibilityLabel="Abrir configurações"
                     >
                         <Ionicons
                             name="settings-outline"
@@ -56,7 +54,6 @@ export default function Inicio() {
                     <Pressable
                         onPress={() => router.push("/usuario")}
                         style={styles.botaoIcone}
-                        accessibilityLabel="Abrir usuário"
                     >
                         <Ionicons
                             name="person-circle-outline"
@@ -69,7 +66,6 @@ export default function Inicio() {
                 <Text style={styles.secao}>Destaques da semana</Text>
                 <ScrollView
                     horizontal
-                    showsHorizontalScrollIndicator={false}
                     contentContainerStyle={styles.listaDestaques}
                 >
                     {livros.map((livro) => (<CapaLivro

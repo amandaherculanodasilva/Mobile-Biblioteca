@@ -1,4 +1,4 @@
-import type { Livro } from "../data/livros";
+import { Livro } from "../data/livros";
 
 export const API_URL = "https://api-biblioteca-u57c.onrender.com/livros";
 
